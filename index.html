@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PetBridge Shanghai</title>
+  <meta name="description" content="Helping pet brands connect with reliable manufacturers and sourcing resources across China." />
+  <style>
+    :root{
+      --bg:#0b1020; --card:rgba(255,255,255,.06);
+      --text:#eaf0ff; --muted:rgba(234,240,255,.7);
+      --border:rgba(255,255,255,.14);
+      --a:#7c5cff; --b:#2ee9a6; --shadow:0 18px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text);
+      font:16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(46,233,166,.25), transparent 55%),
+        radial-gradient(1100px 700px at 60% 90%, rgba(255,180,70,.16), transparent 55%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      position:sticky;top:0;background:linear-gradient(to bottom, rgba(11,16,32,.92), rgba(11,16,32,.68));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+      padding:14px 24px; z-index:20;
+    }
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 30px rgba(124,92,255,.25)}
+    .brand b{letter-spacing:.2px}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    nav a{opacity:.78;text-decoration:none;padding:8px 10px;border-radius:10px}
+    nav a:hover{opacity:1;background:rgba(255,255,255,.06)}
+
+    .hero{padding:64px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+    .badge span{opacity:.85;font-size:13px}
+    h1{margin:14px 0 12px;font-size:44px;line-height:1.12;letter-spacing:-.02em}
+    .lead{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 14px;border-radius:14px;border:1px solid var(--border);text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#081027;border:none}
+    .btn:hover{transform:translateY(-1px)}
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+    }
+    .heroCard{padding:18px}
+    .statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .stat{padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04)}
+    .stat b{font-size:20px}
+    .stat div{opacity:.75;font-size:13px}
+
+    section{padding:28px 0}
+    .sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}
+    .sectionTitle h2{margin:0;font-size:22px}
+    .sectionTitle p{margin:0;color:var(--muted);max-width:60ch}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{padding:16px}
+    .feature b{display:block;margin:8px 0 6px}
+    .muted{color:var(--muted)}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project{padding:16px;display:flex;flex-direction:column;gap:10px}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:12px;opacity:.85}
+
+    .contact{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    form{display:grid;gap:10px}
+    input,textarea{
+      width:100%;padding:10px 12px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18); color:var(--text)
+    }
+    textarea{min-height:110px;resize:vertical}
+    .small{font-size:12px;opacity:.7}
+
+    footer{padding:28px 0 46px;opacity:.75}
+
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr;}
+      .projects{grid-template-columns:1fr;}
+      .contact{grid-template-columns:1fr;}
+      header{position:static}
+      h1{font-size:38px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href=" " aria-label="Back to top">
+      <div class="logo" aria-hidden="true"></div>
+      <b>PetBridge Shanghai</b>
+    </a >
+    <nav>
+      <a href="#factory-visits">Factory Visits</a >
+      <a href="#projects">Cases</a >
+      <a href="#about">About</a >
+      <a href="#contact">Contact</a >
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="badge"><span>Factory Visits • Supply Chain Insights • Manufacturing Connections</span></div>
+        <h1>Bridging Global Pet Brands with China’s Manufacturing Network</h1>
+        <p class="lead">Based in Shanghai, we help pet brands find reliable manufacturers, develop quality products, and build stronger supply chains across China through factory visits, supplier verification, and sourcing support.</p >
+        <div class="cta">
+          <a class="btn primary" href="#factory-visits">Explore Factory Visits</a >
+          <a class="btn" href="#contact">Let’s Connect</a >
+          <a class="btn" href="#projects">View Cases</a >
+        </div>
+      </div>
+
+      <aside class="card heroCard">
+        <b>At a glance</b>
+        <p class="muted" style="margin:6px 0 0">A quick snapshot of our network and field work.</p >
+        <div class="statGrid">
+          <div class="stat"><b>20+</b><div>Factories connected</div></div>
+          <div class="stat"><b>100+</b><div>Industry contacts</div></div>
+          <div class="stat"><b>10+</b><div>Factory visits</div></div>
+          <div class="stat"><b>Shanghai</b><div>Available globally</div></div>
+        </div>
+        <p class="small" style="margin:12px 0 0">Location: Shanghai, China | Available for Global Collaboration</p >
+      </aside>
+    </section>
+
+    <section id="factory-visits">
+      <div class="sectionTitle">
+        <h2>What we do</h2>
+        <p>End-to-end sourcing support for pet brands, from identifying factories to coordinating production and communication.</p >
+      </div>
+      <div class="grid">
+        <div class="card feature">
+          <div class="tag">🏭 Factory Sourcing</div>
+          <b>Find the right manufacturer</b>
+          <div class="muted">Identify suitable manufacturers based on product requirements, pricing targets, and production capabilities.</div>
+        </div>
+        <div class="card feature">
+          <div class="tag">✅ Supplier Verification</div>
+          <b>Verify before you commit</b>
+          <div class="muted">Evaluate factories through on-site visits, capability assessments, and direct communication.</div>
+        </div>
+        <div class="card feature">
+          <div class="tag">🎁 OEM & Private Label</div>
+          <b>Build your product line</b>
+          <div class="muted">Support product customization, branding, packaging, and manufacturing coordination.</div>
+        </div>
+        <div class="card feature">
+          <div class="tag">🔗 Coordination</div>
+          <b>Smoother cross-border collaboration</b>
+          <div class="muted">Bridge communication between overseas buyers and Chinese manufacturers.</div>
+        </div>
+        <div class="card feature">
+          <div class="tag">📈 Market Insights</div>
+          <b>Practical sourcing insights</b>
+          <div class="muted">Share practical sourcing insights and pet industry trends from China.</div>
+        </div>
+        <div class="card feature">
+          <div class="tag">📝 Visit Reports</div>
+          <b>See what’s happening on the ground</b>
+          <div class="muted">Provide real-world observations and updates from manufacturing facilities and industrial parks.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sectionTitle">
+        <h2>Cases</h2>
+        <p>Recent work across factory visits, supply chain research, and market insights.</p >
+      </div>
+      <div class="projects">
+        <article class="card project">
+          <div class="tag">📌 Factory Visit</div>
+          <b>Shanghai Pet Product Manufacturer Research</b>
+          <div class="muted">Visited and evaluated multiple pet product manufacturers to assess OEM capabilities and production quality.</div>
+          <a class="btn" href="#contact">Request the visit report</a >
+        </article>
+        <article class="card project">
+          <div class="tag">📌 Supply Chain Research</div>
+          <b>Shanghai Pet Supply Chain Mapping</b>
+          <div class="muted">Built an initial network of pet product factories across Shanghai and neighboring manufacturing regions.</div>
+          <a class="btn" href="#contact">Discuss sourcing needs</a >
+        </article>
+        <article class="card project">
+          <div class="tag">📌 Market Insights</div>
+          <b>U.S. Pet Market Opportunity Analysis</b>
+          <div class="muted">Analyzed sourcing opportunities and product trends for emerging pet brands targeting the North American market.</div>
+          <a class="btn" href="#contact">Get insights</a >
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sectionTitle">
+        <h2>About</h2>
+        <p>Helping pet brands connect with reliable manufacturers and sourcing resources across China.</p >
+      </div>
+      <div class="card" style="padding:16px">
+        <p style="margin:0">I am a sourcing and supply chain professional based in Shanghai, one of China’s leading manufacturing and international trade hubs. I specialize in factory sourcing, supplier development, and pet product supply chain coordination. I work with pet brands, importers, distributors, and entrepreneurs seeking reliable manufacturing partners in China. Engagements can be project-based sourcing support, long-term supplier development, or strategic sourcing partnerships.</p >
+        <div class="cta" style="margin-top:14px">
+          <a class="btn" href="https://www.linkedin.com/in/yoko-hao-3244a3416" target="_blank" rel="noreferrer">LinkedIn</a >
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sectionTitle">
+        <h2>Contact</h2>
+        <p>Looking for a reliable manufacturing partner in China? Let’s discuss your sourcing needs and explore the right factory network for your business.</p >
+      </div>
+      <div class="card contact">
+        <div>
+          <b>Quick contact</b>
+          <p class="muted" style="margin:6px 0 0">Email: Yokohao319@gmail.com<br>WeChat: +86 17511691269<br>Location: Shanghai, China</p >
+          <p class="small">Shanghai, China | Available for Global Collaboration</p >
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Thank you for reaching out. I will get back to you within 24 hours.');">
+          <input placeholder="Your name" required />
+          <input placeholder="Email / Phone" required />
+          <textarea placeholder="Tell me what you want to source (product, timeline, target price, MOQ, etc.)" required></textarea>
+          <button class="btn primary" type="submit" style="cursor:pointer">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div class="small">© <span id="y"></span> PetBridge Shanghai · Powered by a simple HTML template</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
